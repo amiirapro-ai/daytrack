@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day Track — Confidentialité et assistance</title>
+<meta name="description" content="Day Track — confidentialité et assistance / privacy and support">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+/* Layout: one calm reading column, language switch at top, the Day Track "My Day" planning bars as the only ornament. */
+:root {
+  --ground: #FCF6F2;
+  --card: #FFFDFB;
+  --ink: #2B2229;
+  --muted: #7A6B76;
+  --accent: #B5634E;
+  --accent-soft: #FBE6DC;
+  --line: #EEDFD7;
+  --bar-1: #E7A9A0; --bar-2: #A9B6D6; --bar-3: #B8A6CC;
+  --font-body: "DM Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ar: "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #171315; --card: #241D22; --ink: #F4ECEF; --muted: #B3A5AE; --accent: #FFB894;
+  --accent-soft: #3A2A26; --line: #3A2F36; --bar-1: #B9786F; --bar-2: #7C89AA; --bar-3: #8E7CA3; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #171315; --card: #241D22; --ink: #F4ECEF; --muted: #B3A5AE; --accent: #FFB894;
+  --accent-soft: #3A2A26; --line: #3A2F36; --bar-1: #B9786F; --bar-2: #7C89AA; --bar-3: #8E7CA3; color-scheme: dark }
+
+body { background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; }
+.wrap { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header { display: flex; flex-direction: column; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo-img { width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0; }
+.logo { width: 56px; height: 56px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 10px; flex-shrink: 0; }
+.logo span { display: block; height: 5px; border-radius: 3px; }
+.logo span:nth-child(1) { background: var(--bar-1); width: 70%; }
+.logo span:nth-child(2) { background: var(--bar-2); width: 100%; }
+.logo span:nth-child(3) { background: var(--bar-3); width: 55%; margin-inline-start: 20%; }
+.brand-name { font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+.brand-sub { color: var(--muted); font-size: 14px; }
+h1 { font-size: clamp(28px, 6vw, 36px); line-height: 1.15; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.updated { color: var(--muted); font-size: 14px; margin: 0; }
+.langs { display: flex; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px; align-self: flex-start; }
+.langs button { font: inherit; font-size: 14px; font-weight: 600; border: 0; background: transparent; color: var(--muted);
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--accent); color: var(--card); }
+.langs button:focus-visible, .copy:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.summary { background: var(--accent-soft); border-radius: 20px; padding: 18px 20px; font-weight: 600; }
+section { display: flex; flex-direction: column; gap: 6px; }
+h2 { font-size: 18px; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; max-width: 65ch; }
+ul { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.contact { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mail code { font-family: var(--font-body); font-weight: 700; font-size: 17px; user-select: all; overflow-wrap: anywhere; }
+.copy { font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--ground); color: var(--ink);
+  border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+[lang="ar"] { font-family: var(--font-ar); }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img class="logo-img" src="logo.png" alt="" width="56" height="56">
+      <div>
+        <div class="brand-name">Day Track</div>
+        <div class="brand-sub">My Day · iPhone</div>
+      </div>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" id="btn-fr" data-lang="fr" aria-pressed="true">Français</button>
+      <button type="button" id="btn-en" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" id="btn-ar" data-lang="ar" aria-pressed="false">العربية</button>
+    </div>
+  </header>
+
+  <!-- FRANÇAIS -->
+  <main id="fr" lang="fr" class="doc" style="display:flex;flex-direction:column;gap:24px">
+    <div>
+      <h1>Confidentialité et assistance</h1>
+      <p class="updated">Dernière mise à jour : 30 octobre 2026</p>
+    </div>
+    <p class="summary">Day Track ne collecte aucune donnée. Ta journée reste sur ton iPhone et dans ton propre iCloud. Nous n'y avons pas accès.</p>
+    <section>
+      <h2>Tes rendez-vous, tâches et listes</h2>
+      <p>Tout ce que tu écris dans Day Track est enregistré sur ton appareil. Si iCloud est activé, une copie est gardée dans ton espace iCloud privé pour la retrouver sur tes autres appareils. Ces données sont gérées par Apple et ne nous sont jamais envoyées.</p>
+    </section>
+    <section>
+      <h2>Calendrier et rappels</h2>
+      <p>Si tu l'autorises, Day Track lit ton calendrier et tes rappels Apple pour les afficher dans ta journée. Cette lecture se fait uniquement sur ton iPhone. Tu peux retirer l'accès à tout moment dans Réglages › Confidentialité.</p>
+    </section>
+    <section>
+      <h2>Résumé du matin</h2>
+      <p>Le résumé est une notification préparée sur ton iPhone. Aucun serveur n'est utilisé.</p>
+    </section>
+    <section>
+      <h2>Abonnement</h2>
+      <p>Les achats et abonnements passent par l'App Store. Apple traite le paiement ; nous ne recevons aucune information de paiement. Tu peux gérer ou résilier ton abonnement dans Réglages › ton nom › Abonnements.</p>
+    </section>
+    <section>
+      <h2>Ce que Day Track ne fait pas</h2>
+      <ul>
+        <li>Pas de compte à créer.</li>
+        <li>Pas de publicité, pas de pistage, pas de statistiques d'usage.</li>
+        <li>Aucune donnée vendue ou partagée avec des tiers.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Conditions d'utilisation</h2>
+      <p>Day Track est proposé selon le <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">contrat de licence standard d'Apple (EULA)</a>.</p>
+    </section>
+    <section>
+      <h2>Changements</h2>
+      <p>Si cette politique change, la nouvelle version sera publiée sur cette page avec sa date.</p>
+    </section>
+    <div class="contact">
+      <h2>Contact et assistance</h2>
+      <p>Une question, un bug, une idée ? Écris-nous :</p>
+      <div class="mail"><code>abbasamyra@icloud.com</code><button type="button" class="copy" id="copy-fr">Copier</button></div>
+    </div>
+  </main>
+
+  <!-- ENGLISH -->
+  <main id="en" lang="en" class="doc" hidden style="display:flex;flex-direction:column;gap:24px">
+    <div>
+      <h1>Privacy and support</h1>
+      <p class="updated">Last updated: October 30, 2026</p>
+    </div>
+    <p class="summary">Day Track collects no data. Your day stays on your iPhone and in your own iCloud. We have no access to it.</p>
+    <section>
+      <h2>Your appointments, tasks and lists</h2>
+      <p>Everything you enter in Day Track is stored on your device. If iCloud is turned on, a copy is kept in your private iCloud space so you can find it on your other devices. This data is handled by Apple and is never sent to us.</p>
+    </section>
+    <section>
+      <h2>Calendar and reminders</h2>
+      <p>If you allow it, Day Track reads your Apple calendar and reminders to show them in your day. This happens only on your iPhone. You can remove access at any time in Settings › Privacy.</p>
+    </section>
+    <section>
+      <h2>Morning summary</h2>
+      <p>The summary is a notification prepared on your iPhone. No server is involved.</p>
+    </section>
+    <section>
+      <h2>Subscription</h2>
+      <p>Purchases and subscriptions go through the App Store. Apple processes the payment; we receive no payment information. You can manage or cancel your subscription in Settings › your name › Subscriptions.</p>
+    </section>
+    <section>
+      <h2>What Day Track doesn't do</h2>
+      <ul>
+        <li>No account to create.</li>
+        <li>No ads, no tracking, no usage analytics.</li>
+        <li>No data sold or shared with third parties.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Terms of use</h2>
+      <p>Day Track is provided under <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple's standard license agreement (EULA)</a>.</p>
+    </section>
+    <section>
+      <h2>Changes</h2>
+      <p>If this policy changes, the new version will be posted on this page with its date.</p>
+    </section>
+    <div class="contact">
+      <h2>Contact and support</h2>
+      <p>A question, a bug, an idea? Write to us:</p>
+      <div class="mail"><code>abbasamyra@icloud.com</code><button type="button" class="copy" id="copy-en">Copy</button></div>
+    </div>
+  </main>
+
+  <!-- العربية -->
+  <main id="ar" lang="ar" dir="rtl" class="doc" hidden style="display:flex;flex-direction:column;gap:24px">
+    <div>
+      <h1>الخصوصية والدعم</h1>
+      <p class="updated">آخر تحديث: 30 أكتوبر 2026</p>
+    </div>
+    <p class="summary">لا يجمع Day Track أي بيانات. يبقى يومك على جهاز iPhone الخاص بك وفي حساب iCloud الخاص بك. لا يمكننا الوصول إليه.</p>
+    <section>
+      <h2>مواعيدك ومهامك وقوائمك</h2>
+      <p>كل ما تكتبه في Day Track يُحفظ على جهازك. إذا كان iCloud مفعّلًا، تُحفظ نسخة في مساحتك الخاصة على iCloud لتجدها على أجهزتك الأخرى. تديرها Apple ولا تُرسل إلينا أبدًا.</p>
+    </section>
+    <section>
+      <h2>التقويم والتذكيرات</h2>
+      <p>إذا سمحت بذلك، يقرأ Day Track تقويمك وتذكيراتك في Apple لعرضها في يومك. تتم هذه القراءة على جهاز iPhone فقط. يمكنك إلغاء الإذن في أي وقت من الإعدادات › الخصوصية.</p>
+    </section>
+    <section>
+      <h2>ملخص الصباح</h2>
+      <p>الملخص إشعار يُحضَّر على جهاز iPhone. لا يُستخدم أي خادم.</p>
+    </section>
+    <section>
+      <h2>الاشتراك</h2>
+      <p>تتم المشتريات والاشتراكات عبر App Store. تعالج Apple الدفع ولا نتلقى أي معلومات دفع. يمكنك إدارة اشتراكك أو إلغاؤه من الإعدادات › اسمك › الاشتراكات.</p>
+    </section>
+    <section>
+      <h2>ما لا يفعله Day Track</h2>
+      <ul>
+        <li>لا حاجة لإنشاء حساب.</li>
+        <li>لا إعلانات ولا تتبع ولا إحصاءات استخدام.</li>
+        <li>لا تُباع أي بيانات ولا تُشارك مع أطراف أخرى.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>شروط الاستخدام</h2>
+      <p>يُقدَّم Day Track وفق <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">اتفاقية الترخيص القياسية من Apple (EULA)</a>.</p>
+    </section>
+    <section>
+      <h2>التغييرات</h2>
+      <p>إذا تغيّرت هذه السياسة، تُنشر النسخة الجديدة في هذه الصفحة مع تاريخها.</p>
+    </section>
+    <div class="contact">
+      <h2>التواصل والدعم</h2>
+      <p>سؤال أو خطأ أو فكرة؟ راسلنا:</p>
+      <div class="mail" dir="ltr"><code>abbasamyra@icloud.com</code><button type="button" class="copy" id="copy-ar">نسخ</button></div>
+    </div>
+  </main>
+
+  <footer>© 2026 Amira Abbas · Day Track</footer>
+</div>
+
+<script>
+(function () {
+  var langs = ["fr", "en", "ar"];
+  function show(lang) {
+    if (langs.indexOf(lang) < 0) lang = "fr";
+    langs.forEach(function (l) {
+      document.getElementById(l).hidden = l !== lang;
+      document.getElementById("btn-" + l).setAttribute("aria-pressed", String(l === lang));
+    });
+    document.documentElement.lang = lang;
+  }
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { location.hash = b.dataset.lang; show(b.dataset.lang); });
+  });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+  var start = location.hash.slice(1);
+  if (!start) {
+    var nav = (navigator.language || "fr").slice(0, 2);
+    start = langs.indexOf(nav) >= 0 ? nav : "en";
+  }
+  show(start);
+
+  var labels = { fr: "Copié", en: "Copied", ar: "تم النسخ" };
+  langs.forEach(function (l) {
+    var btn = document.getElementById("copy-" + l);
+    btn.addEventListener("click", function () {
+      var text = "abbasamyra@icloud.com";
+      var done = function () { var old = btn.textContent; btn.textContent = labels[l]; setTimeout(function () { btn.textContent = old; }, 1500); };
+      try {
+        navigator.clipboard.writeText(text).then(done, function () { selectText(btn); });
+      } catch (e) { selectText(btn); }
+    });
+  });
+  function selectText(btn) {
+    var code = btn.parentNode.querySelector("code");
+    var r = document.createRange(); r.selectNodeContents(code);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+})();
+</script>
+
+</body>
+</html>
